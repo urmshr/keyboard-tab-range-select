@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Keyboard Tab Range Select",
+  "version": "1.0.0",
+  "description": "Select a contiguous range of Chrome tabs with keyboard shortcuts.",
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "extend-up": {
+      "description": "Extend tab selection toward the previous tab",
+      "suggested_key": {
+        "mac": "Command+Shift+Up",
+        "default": "Ctrl+Shift+Up"
+      }
+    },
+    "extend-down": {
+      "description": "Extend tab selection toward the next tab",
+      "suggested_key": {
+        "mac": "Command+Shift+Down",
+        "default": "Ctrl+Shift+Down"
+      }
+    }
+  }
+}
