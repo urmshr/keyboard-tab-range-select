@@ -1,0 +1,34 @@
+{
+  "title": "Keyboard Tab Range Select: ELECOM IST PRO",
+  "rules": [
+    {
+      "description": "IST PRO: Left Shift + custom up/down button extends Chrome tab selection",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": { "key_code": "tab", "modifiers": { "mandatory": ["control", "left_shift", "right_shift"] } },
+          "to": [{ "key_code": "comma", "modifiers": ["left_command", "left_control"] }],
+          "conditions": [
+            { "type": "device_if", "identifiers": [
+              { "vendor_id": 1390, "product_id": 394 },
+              { "vendor_id": 1390, "product_id": 425 }
+            ] },
+            { "type": "frontmost_application_if", "bundle_identifiers": ["^com\\.google\\.Chrome$"] }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "tab", "modifiers": { "mandatory": ["control", "left_shift"] } },
+          "to": [{ "key_code": "period", "modifiers": ["left_command", "left_control"] }],
+          "conditions": [
+            { "type": "device_if", "identifiers": [
+              { "vendor_id": 1390, "product_id": 394 },
+              { "vendor_id": 1390, "product_id": 425 }
+            ] },
+            { "type": "frontmost_application_if", "bundle_identifiers": ["^com\\.google\\.Chrome$"] }
+          ]
+        }
+      ]
+    }
+  ]
+}
