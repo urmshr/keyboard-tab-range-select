@@ -1,0 +1,21 @@
+{
+  "title": "Keyboard Tab Range Select: copy tab URLs with Command+C",
+  "rules": [
+    {
+      "description": "Chrome: Command+C also copies the URLs of selected tabs",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": { "key_code": "c", "modifiers": { "mandatory": ["command"] } },
+          "to": [
+            { "key_code": "c", "modifiers": ["left_command"] },
+            { "key_code": "u", "modifiers": ["left_command", "left_control"], "repeat": false }
+          ],
+          "conditions": [
+            { "type": "frontmost_application_if", "bundle_identifiers": ["^com\\.google\\.Chrome$"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

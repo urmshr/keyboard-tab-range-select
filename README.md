@@ -1,6 +1,6 @@
 # Keyboard Tab Range Select
 
-Select a contiguous range of Chrome tabs with keyboard shortcuts. Uses Chrome's standard tab highlighting, so the selection works with vertical tabs, drag-and-drop, "Move tabs to new window", and so on.
+Select a contiguous range of Chrome tabs with keyboard shortcuts, and copy the URLs of the selected tabs. Uses Chrome's standard tab highlighting, so the selection works with vertical tabs, drag-and-drop, "Move tabs to new window", and so on.
 
 ## Install
 
@@ -14,8 +14,11 @@ Select a contiguous range of Chrome tabs with keyboard shortcuts. Uses Chrome's 
 | ------------------------------------ | ----- | --------------- |
 | Extend selection to the previous tab | `⌃⌘,` | `Ctrl+Shift+,`  |
 | Extend selection to the next tab     | `⌃⌘.` | `Ctrl+Shift+.`  |
+| Copy the URLs of the selected tabs   | `⌃⌘U` | `Alt+Shift+C`   |
 
 The first press anchors the selection at the active tab. Activating another tab, or moving, closing, attaching or detaching tabs, resets the anchor.
+
+URLs are copied one per line, in tab order. Tabs selected with `⌘`/`Shift`+click count too. With only one tab selected, the copy command does nothing.
 
 Change shortcuts at `chrome://extensions/shortcuts`.
 
@@ -35,6 +38,12 @@ Setup:
 3. **Complex Modifications** — copy [`examples/karabiner/elecom-ist-pro.json`](examples/karabiner/elecom-ist-pro.json) to `~/.config/karabiner/assets/complex_modifications/` and enable the rule. Replace `vendor_id` / `product_id` with your device's values from Karabiner-EventViewer → Devices (they differ between Bluetooth and the USB receiver).
 
 The same idea works for any mouse that can send keystrokes: have Karabiner (or BetterTouchTool, Hammerspoon, etc.) emit `⌃⌘,` / `⌃⌘.` when a button is pressed with a modifier held.
+
+## Copying URLs with ⌘C (optional)
+
+Binding `⌘C` directly to the extension would break regular copying. Instead, copy [`examples/karabiner/copy-tab-urls.json`](examples/karabiner/copy-tab-urls.json) to `~/.config/karabiner/assets/complex_modifications/` and enable the rule. In Chrome, `⌘C` then sends `⌘C` followed by `⌃⌘U`: with one tab selected you get a regular copy, with several you get their URLs.
+
+While several tabs are selected, the URLs replace any text you copy from the page. Clipboard history apps may record both.
 
 ## License
 

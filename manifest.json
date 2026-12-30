@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Keyboard Tab Range Select",
-  "version": "1.1.0",
-  "description": "Select a contiguous range of Chrome tabs with keyboard shortcuts.",
-  "permissions": ["tabs", "storage"],
+  "version": "1.2.0",
+  "description": "Select a contiguous range of Chrome tabs with keyboard shortcuts and copy their URLs.",
+  "minimum_chrome_version": "109",
+  "permissions": ["tabs", "storage", "offscreen", "clipboardWrite"],
   "background": {
     "service_worker": "background.js"
   },
@@ -20,6 +21,13 @@
       "suggested_key": {
         "mac": "Command+MacCtrl+Period",
         "default": "Ctrl+Shift+Period"
+      }
+    },
+    "copy-urls": {
+      "description": "Copy the URLs of the selected tabs",
+      "suggested_key": {
+        "mac": "Command+MacCtrl+U",
+        "default": "Alt+Shift+C"
       }
     }
   }

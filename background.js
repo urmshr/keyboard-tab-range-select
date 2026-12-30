@@ -1,5 +1,6 @@
 const STATE_KEY = "tabRangeSelectState";
 let highlighting = false;
+let copying = false;
 
 async function clearState() {
   await chrome.storage.session.remove(STATE_KEY);
@@ -41,9 +42,37 @@ async function extendSelection(direction) {
   }
 }
 
+async function copySelectedUrls() {
+  if (copying) return;
+  copying = true;
+  try {
+    const tabs = await chrome.tabs.query({ highlighted: true, lastFocusedWindow: true });
+    // With a single tab, leave the clipboard to the regular copy that may accompany this command.
+    if (tabs.length < 2) return;
+
+    // A document can be left over if the service worker stopped mid-copy.
+    await chrome.offscreen.closeDocument().catch(() => {});
+    await chrome.offscreen.createDocument({
+      url: "offscreen.html",
+      reasons: ["CLIPBOARD"],
+      justification: "Copy the URLs of the selected tabs"
+    });
+    try {
+      const text = tabs.map((tab) => tab.url || tab.pendingUrl).join("\n");
+      const copied = await chrome.runtime.sendMessage({ type: "copy-text", text });
+      if (!copied) throw new Error("Failed to copy tab URLs");
+    } finally {
+      await chrome.offscreen.closeDocument();
+    }
+  } finally {
+    copying = false;
+  }
+}
+
 chrome.commands.onCommand.addListener((command) => {
   if (command === "extend-up") extendSelection(-1);
   if (command === "extend-down") extendSelection(1);
+  if (command === "copy-urls") copySelectedUrls();
 });
 
 chrome.tabs.onActivated.addListener(() => {
